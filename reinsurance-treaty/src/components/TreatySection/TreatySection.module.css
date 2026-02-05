@@ -1,0 +1,122 @@
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid #E5E7EB;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.section.addendum {
+  margin-bottom: 16px;
+}
+
+.sectionHeader {
+  padding: 16px 24px;
+  border-bottom: 2px solid #3B82F6;
+  background-color: #EFF6FF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sectionHeader.addendumHeader {
+  background-color: #DBEAFE;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E40AF;
+}
+
+.exportButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.exportButton {
+  padding: 6px 12px;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.exportButton.json {
+  background: #3B82F6;
+}
+
+.exportButton.csv {
+  background: #10B981;
+}
+
+.exportButton.xlsx {
+  background: #8B5CF6;
+}
+
+.sectionContent {
+  padding: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.versionInfo {
+  margin-bottom: 16px;
+}
+
+.versionLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6B7280;
+  margin-bottom: 4px;
+}
+
+.versionValue {
+  color: #111827;
+  font-size: 14px;
+}
+
+.subsection {
+  margin-bottom: 24px;
+}
+
+.subsectionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.addendumsSection {
+  margin-top: 32px;
+}
+
+.addendumsHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.addendumsTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1E40AF;
+  margin: 0;
+}

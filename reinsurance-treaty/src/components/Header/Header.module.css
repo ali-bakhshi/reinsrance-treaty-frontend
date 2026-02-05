@@ -1,0 +1,268 @@
+/* Updated Header.module.css - Removed management button styles */
+
+.header {
+  background-color: white;
+  border-bottom: 1px solid #E5E7EB;
+  box-shadow: 0 2px 2px 0 rgba(0,0,0,.05);
+  padding: 16px 24px;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+}
+
+/* Left Section */
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  max-height: 30px;
+  width: auto;
+  margin-right: 12px;
+  object-fit: contain;
+  display: block;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+  letter-spacing: 0.5px;
+}
+
+/* Right Section */
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Treaty Selector */
+.treatySelector {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.selectButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #98FB98;
+  border: 1px solid #50C878;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #1E40AF;
+  min-width: 120px;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.selectButton:hover:not(:disabled) {
+  background: #7FE87F;
+}
+
+.selectButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* User Menu */
+.userMenuContainer {
+  position: relative;
+}
+
+.userButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  transition: background-color 0.2s;
+}
+
+.userButton:hover {
+  background: #E5E7EB;
+}
+
+.userName {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Admin Badge */
+.adminBadge {
+  background: #3B82F6;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* User Dropdown Menu */
+.userDropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 240px;
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.userInfo {
+  padding: 12px 16px;
+  border-bottom: 1px solid #E5E7EB;
+  background: #F9FAFB;
+}
+
+.userInfoName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.userInfoEmail {
+  font-size: 12px;
+  color: #6B7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userInfoRole {
+  font-size: 11px;
+  color: #3B82F6;
+  font-weight: 600;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Menu Divider */
+.menuDivider {
+  height: 1px;
+  background: #E5E7EB;
+  margin: 4px 0;
+}
+
+/* Menu Button */
+.menuButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.menuButton:hover {
+  background: #F3F4F6;
+}
+
+/* Logout Button */
+.logoutButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #EF4444;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.logoutButton:hover {
+  background: #FEF2F2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .leftSection {
+    justify-content: center;
+  }
+
+  .rightSection {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .treatySelector {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .selectButton {
+    flex: 1;
+  }
+
+  .userButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .userDropdown {
+    right: auto;
+    left: 0;
+    width: 100%;
+  }
+}

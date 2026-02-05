@@ -1,0 +1,59 @@
+variables:
+# common variables
+  system.debug: 'false'
+  majorVersion: 1
+  minorVersion: 0
+  patchVersion: 0
+  
+# npm build variables
+  workingDir: '$(System.DefaultWorkingDirectory)/reinsurance-treaty' # working directory for the node project, default value is $(System.DefaultWorkingDirectory)/front-end
+  nodeVersion: '24.6.0'
+  verbose: true
+  customCommand: 'run build'
+  # Add environment variables for the build:
+  buildEnvironmentVariables: |
+    REACT_APP_API_BASE_URL=$(REACT_APP_API_BASE_URL)
+    REACT_APP_ADOBE_CLIENT_ID=$(REACT_APP_ADOBE_CLIENT_ID)
+  npmCustomCommand: 'install' # variable for npm install command , default value is 'install'
+  useCustomFeed: 'false'
+
+# publish build artifacts into pipeline
+  pathToPublish: '$(Build.ArtifactStagingDirectory)'
+  artifactName: 'drop'
+  buildOutputPath: '$(System.DefaultWorkingDirectory)/reinsurance-treaty/build/**'
+  buildOutputLocation: '$(Build.BuildNumber)'
+  zipRootFolderOrFile: '$(Build.ArtifactStagingDirectory)/reinsurance-treaty/build'
+
+# additional variables 
+# customRegistry: 'publish_output'
+# customFeed: '>2.7'
+
+# Npm unit test variables
+  #npmUnitTestFlag: 'false'
+  #unitTestCustomCommand: 'run test -- --watch=false --code-coverage'
+
+# Front end publish unit test results variables
+  #testResultsFormat: 'JUnit'
+  #testResultsFiles: '**/unit-test-result.xml'
+  #searchFolder: '$(Build.Repository.LocalPath)/front-end/testresults/junit'
+  #mergeTestResults: 'true'
+  #testRunTitle: 'Home Front-end Unit Test Results'
+  #fePublishUnitTestResults: 'false'
+
+# Front end publish code coverage results
+  #codeCoverageTool: 'Cobertura'
+  #summaryFileLocation: '$(Build.Repository.LocalPath)/front-end/coverage/cobertura-coverage.xml'
+  #pathToSources: '$(System.DefaultWorkingDirectory)/front-end/src/'
+  #reportDirectory: '$(Build.Repository.LocalPath)/front-end/coverage/'
+  #fePublishCodeCoverageResults: 'false'
+
+# publish build artifacts into Tal feed
+  publishNugetPackageFlag: 'false'
+
+# publish into custom feed using octopack
+  #packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg'
+  #nugetFeedType: 'external'
+  #publishFeedCredentials: 'Tal Myget'
+  #nugetPackBasePath: '$(Build.ArtifactStagingDirectory)/frontend_output'
+  #octoPackFlag: 'false'
+  #nugetPackName: 'Enter the Nuget Pack Name'

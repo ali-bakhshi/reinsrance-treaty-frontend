@@ -1,0 +1,7 @@
+variables:
+  isMainBranch: ${{ eq(variables['Build.SourceBranchName'], 'main') }} 
+  isDevelopBranch: ${{ eq(variables['Build.SourceBranchName'], 'develop') }} 
+  isFeatureBranch: ${{ startswith(variables['Build.SourceBranch'], 'refs/heads/feature/') }}
+  isHotfixBranch: ${{ startswith(variables['Build.SourceBranch'], 'refs/heads/hotfix/') }}
+  isReleaseBranch: ${{ startswith(variables['Build.SourceBranch'], 'refs/heads/release/') }}  
+  isPullRequestTrigger: ${{ eq(variables['Build.Reason'], 'PullRequest') }}

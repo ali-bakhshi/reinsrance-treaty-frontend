@@ -1,0 +1,50 @@
+
+:root {
+  --color-spinner-bg: #DBEAFE;
+  --color-spinner-accent: #3B82F6;
+  --color-text-secondary: #6B7280;
+
+  --spinner-size: 48px;
+  --spinner-border: 6px;
+  --spacing-md: 16px;
+}
+
+/* Container */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+
+/* Content */
+.content {
+  text-align: center;
+}
+
+/* Spinner */
+.spinner {
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  border: var(--spinner-border) solid var(--color-spinner-bg);
+  border-top: var(--spinner-border) solid var(--color-spinner-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto var(--spacing-md) auto;
+}
+
+/* Message */
+.message {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

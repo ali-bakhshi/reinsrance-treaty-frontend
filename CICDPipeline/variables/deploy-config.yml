@@ -1,0 +1,72 @@
+variables:
+
+# Environment Names
+  devEnvironmentName: 'DEV'
+
+# variables to define azure servive connections
+  subscriptionNameDev: 'digital-dgtl-devaccess-service-connection-TAL.Digital.PncAI'
+  subscriptionNamePreProdSyd: '[[business_unit]]-[[onboarding_project_name]]-preprod-syd-service-connection'
+  subscriptionNamePreProdMel: '[[business_unit]]-[[onboarding_project_name]]-preprod-mel-service-connection'
+  subscriptionNameProdSyd: '[[business_unit]]-[[onboarding_project_name]]-prod-syd-service-connection'
+# variables to define app type, app names, slot names and resource group names for all environments
+
+
+# Variables to define the Agent Pool for deployment
+  deploymentAgentPoolName: 'vmss-win-prod-adoagents'
+
+# Variables to define the Infra/environment readiness
+  isDevInfraReady: true
+  isPreProdSydInfraReady: false
+  isProdSydInfraReady: false
+
+
+  appType: 'webAppLinux' # # 'webApp' | 'webAppLinux'
+  appNameDev: 'app-wiz-frontend-nonprod'
+  appNamePreProdSyd: ''
+  appNamePreProdMel: ''
+  appNameProdSyd: ''
+
+  # Lower environment 
+  enableSlots: 'false'
+  appSlotNameDev: 'staging'
+  appSlotNamePreProdSyd: ''
+  appSlotNamePreProdMel: ''
+  appSlotNameProdSyd: ''
+
+  resourceGroupNameDev: 'digital-dev-access-nonprod-rg'
+
+
+# variables for static web site deployment
+
+  #appLocation: '$(Build.BuildNumber)'
+  #skip_app_build: true
+  #skip_api_build: true
+  #is_static_export: false
+  #verbose: true
+
+
+
+# Variables for replace token target files
+  replaceToken: 'true' # if its enabled and passed to the template, token replacement will be done, default value is true
+  targetFiles: |
+    **/*.js
+# default value for target files is **/*.config  
+  tokenPrefix: '#{' # its a default value for prefix
+  tokenSuffix: '}#' # its a default value for suffix
+
+# Variables for file Transformation - By Default - its false and no transformation will be done
+  fileTransformation: 'false' # if its enabled and paased to the template, xml transformation will be done
+  xmlTransformationRules: '-transform **\*.Release.config -xml **\*.config' # xml transformation default rules
+  # if you have multiple transformation, pass the rules as below (example)
+  #xmlTransformationRules: '-transform **\*.Release.config -xml **\*.config; -transform **\*.AnotherRelease.config -xml **\*.config'   
+
+# Variables for Json file Transformation - By Default - its false and no transformation will be done
+  fileTransformationJson: 'false' # if its enabled and paased to the template, json transformation will be done
+  jsonTargetFiles: '**/*.json' # json transformation default target files
+
+# set environment variables during app service deployment
+  #setEnvironmentVariables: 'true'
+  #frontendAppSettings: >
+    #-REACT_APP_API_BASE_URL "https://legalai-poc-backend-app.azurewebsites.net/api"
+    #-REACT_APP_ADOBE_CLIENT_ID "18785eb7d8a8499ab470b0a03d79f1a6"
+    #-REACT_APP_ADOBE_CLIENT_IDLICATIONINSIGHTS_CONNECTION_STRING "InstrumentationKey=de629776-d7c0-4361-b880-0080675606f6;IngestionEndpoint=https://australiaeast-1.in.applicationinsights.azure.com/;LiveEndpoint=https://australiaeast.livediagnostics.monitor.azure.com/;ApplicationId=44e34c1c-1f74-4018-9674-05d50bed3659"

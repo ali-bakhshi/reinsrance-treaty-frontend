@@ -1,0 +1,74 @@
+/* src/components/TabNavigation/TabNavigation.module.css */
+.container {
+  background-color: white;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.tabList {
+  display: flex;
+  gap: 2px;
+  padding: 0 24px;
+}
+
+.tab {
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #6B7280;
+  cursor: pointer;
+  transition: color 0.2s, border-bottom 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.tab.active {
+  border-bottom: 3px solid #3B82F6;
+  color: #2563EB;
+}
+
+/* Latest Values tab - special styling */
+.latestValuesTab {
+  margin-left: auto;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+  border-radius: 6px 6px 0 0;
+  color: #92400E;
+  border-bottom: 3px solid transparent;
+}
+
+.latestValuesTab:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+}
+
+.latestValuesTab.active {
+  border-bottom: 3px solid #F59E0B;
+  color: #92400E;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tabList {
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .latestValuesTab {
+    margin-left: 0;
+    width: 100%;
+    margin-top: 4px;
+  }
+}

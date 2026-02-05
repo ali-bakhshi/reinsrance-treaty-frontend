@@ -1,0 +1,101 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+
+trigger: none
+
+pool:
+  name: vmss-win-prod-adoagents  
+
+resources:
+ repositories:
+   - repository: AzureBluePrints
+     type: git
+     name: TAL.Devops.AzureBluePrints/TAL.Devops.AzureBluePrints
+     ref: release/blueprints-v3
+     #ref: test/bp-v3-12dec
+
+variables:
+  - template: ../variables/branch-config.yml
+  - template: ../variables/build-config.yml
+  - template: ../variables/deploy-config.yml
+  - ${{ if or(eq(variables.isFeatureBranch, true), eq(variables.isDevelopBranch, true)) }}:
+    - group: 'Reinsurance_Treaty_FE_DEV'
+
+
+name: $(majorVersion).$(minorVersion)$(Rev:.r)-$(Build.SourceBranchName)
+
+stages:
+  - template: templates/version-templates/basic-build-versioning-v1.yml@AzureBluePrints
+    parameters:
+      majorVersion: $(majorVersion)
+      minorVersion: $(minorVersion)
+      patchVersion: $(patchVersion)
+
+  - template: templates/build-templates/fe-javascript/stages/build-frontend-stage.yml@AzureBluePrints
+    parameters:
+      isPullRequestTrigger: ${{ variables.isPullRequestTrigger }} #mandatory , automatically generated
+      workingDir: $(workingDir) # default value is $(System.DefaultWorkingDirectory)/front-end
+      nodeVersion: $(nodeVersion) # default value is 12.x
+      customCommand: $(customCommand) # default value is 'run build'
+      useCustomFeed: ${{ variables.useCustomFeed }} # default value is false
+      pathToPublish: $(pathToPublish) # default value is '$(Build.ArtifactStagingDirectory)'
+      artifactName: $(artifactName) # default value is 'drop'
+      buildOutputPath: $(buildOutputPath) # default value is 'frontend_output\*'
+      #publishNugetPackageFlag: ${{ variables.publishNugetPackageFlag }} #mandatory , default value is true
+      #customRegistry: $(customRegistry) #required when use custom feed is true, default value is customFeed
+      #customFeed: $(customFeed) #required when use custom feed is true
+      #npmCustomCommand: $(npmCustomCommand) # optional, default value is 'install'
+      #verbose: ${{ variables.verbose }}  # optional, default value is true
+      #npmUnitTestFlag: ${{ variables.npmUnitTestFlag }} # optional, default value is false
+      #unitTestCustomCommand: $(unitTestCustomCommand) # optional, default value is 'run test -- --watch=false --code-coverage'
+      #testResultsFormat: $(testResultsFormat)
+      #testResultsFiles: $(testResultsFiles) # default value is '**/unit-test-result.xml'
+      #searchFolder: $(searchFolder) # default value is '$(Build.Repository.LocalPath)/front-end/testresults/junit'
+      #mergeTestResults: ${{ variables.mergeTestResults }} # default value is true
+      #testRunTitle: $(testRunTitle) # default value is 'Home Front-end Unit Test Results'
+      #fePublishUnitTestResults: ${{ variables.fePublishUnitTestResults }} # default value is false
+      #codeCoverageTool: $(codeCoverageTool) # default value is 'Cobertura'
+      #summaryFileLocation: $(summaryFileLocation) # default value is '$(Build.Repository.LocalPath)/front-end/coverage/cobertura-coverage.xml'
+      #pathToSources: $(pathToSources) # default value is '$(Build.Repository.LocalPath)/front-end/src/'
+      #reportDirectory: $(reportDirectory) # default value is '$(Build.Repository.LocalPath)/front-end/coverage/'
+      #fePublishCodeCoverageResults: ${{ variables.fePublishCodeCoverageResults }} # default value is false
+      #nugetPackBasePath: $(nugetPackBasePath) # default value is '$(Build.ArtifactStagingDirectory)\frontend_output'
+      #octoPackFlag: ${{ variables.octoPackFlag }} # optional , default value is false
+      #nugetPackName: $(nugetPackName) # required when octoPackFlag is true , default value is 'Nuget Package'
+      #packagesToPush: $(packagesToPush) # required when publishNugetPackageFlag is true , default value is '**/*.nupkg'
+      #nugetFeedType: $(nugetFeedType) # required when publishNugetPackageFlag is true , default value is 'external'
+      #publishFeedCredentials: $(publishFeedCredentials) # required when publishNugetPackageFlag is true , default value is 'Tal Myget'
+      zipRootFolderOrFile: $(zipRootFolderOrFile)
+      buildOutputLocation: $(buildOutputLocation)
+      
+  - ${{ if and(eq(variables.isDevInfraReady, true), or(eq(variables.isFeatureBranch, true), eq(variables.isDevelopBranch, true), eq(variables.isReleaseBranch, true), eq(variables.isMainBranch, true) )) }}:  
+    - template: templates/deploy-templates/fe-javascript/stages/fe-deploy-stage-webapp-template.yml@AzureBluePrints
+      parameters:
+        environmentName: DEV
+        azureSubscription: $(subscriptionNameDev)
+        dependOnCondition: Build_Test
+        appType: $(appType)
+        appName: $(appNameDev)
+        agentPoolName: $(deploymentAgentPoolName)
+        buildOutputPath: $(buildOutputPath)
+        resourceGroupName: $(resourceGroupNameDev)
+        deployToSlotOrASE: $(deployToSlotOrASE)
+        slotName: $(appSlotNameDev)
+        buildOutputLocation: $(buildOutputLocation)
+        projectVariableList:     #optional to pass, default value is [], required when there is any project level environment variables
+          - group: 'Reinsurance_Treaty_FE_DEV'
+        #  - group: 'iac_dev1_common_apply'
+        #  - group: 'dev1_variables'
+        replaceToken: ${{ variables.replaceToken }} #optional to pass, default value is true
+        targetFiles: $(targetFiles) #optional to pass, default value is **/*.config
+        tokenPrefix: $(tokenPrefix) #optional to pass, default value is '#{'
+        tokenSuffix: $(tokenSuffix) #optional to pass, default value is '}#'
+        #fileTransformation: ${{ variables.fileTransformation }} #optional to pass, default value is false - flag for xml transformation
+        #xmlTransformationRules: $(xmlTransformationRules) #optional to pass, default value is '-transform **\*.Release.config -xml **\*.config'
+        #fileTransformationJson: ${{ variables.fileTransformationJson }} #optional to pass, default value is false - flag for json transformation
+        #jsonTargetFiles: $(jsonTargetFiles) #optional to pass, default value is **/appsettings.json
+        #serviceNowConnectionName: $(serviceNowConnectionName) #optional to pass, default value is 'Service-Now'
+        enableSlots: ${{ variables.enableSlots }}
